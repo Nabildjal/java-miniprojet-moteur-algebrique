@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Tuple.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TD4 Mini Moteur Algébrique</a> &gt; <a href="index.source.html" class="el_package">com.uvsq.mma.model</a> &gt; <span class="el_source">Tuple.java</span></div><h1>Tuple.java</h1><pre class="source lang-java linenums">package com.uvsq.mma.model;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+/**
+ * Représente une ligne (tuple) d'une table.
+ */
+public class Tuple {
+
+    private final Map&lt;String, String&gt; values;
+
+<span class="nc" id="L15">    public Tuple(Map&lt;String, String&gt; values) {</span>
+<span class="nc" id="L16">        this.values = new HashMap&lt;&gt;(values);</span>
+<span class="nc" id="L17">    }</span>
+
+    public String getValue(String column) {
+<span class="nc" id="L20">        return values.get(column);</span>
+    }
+
+    public Map&lt;String, String&gt; getValues() {
+<span class="nc" id="L24">        return new HashMap&lt;&gt;(values);</span>
+    }
+
+    /** Crée un nouveau tuple contenant uniquement certaines colonnes (pour PROJECT). */
+    public Tuple project(List&lt;String&gt; columns) {
+<span class="nc" id="L29">        Map&lt;String, String&gt; projected = new HashMap&lt;&gt;();</span>
+<span class="nc bnc" id="L30" title="All 2 branches missed.">        for (String col : columns) {</span>
+<span class="nc" id="L31">            projected.put(col, values.get(col));</span>
+<span class="nc" id="L32">        }</span>
+<span class="nc" id="L33">        return new Tuple(projected);</span>
+    }
+
+    /** Crée un tuple fusionné avec un autre (pour JOIN). */
+    public Tuple join(Tuple other) {
+<span class="nc" id="L38">        Map&lt;String, String&gt; merged = new HashMap&lt;&gt;(this.values);</span>
+<span class="nc" id="L39">        merged.putAll(other.values);</span>
+<span class="nc" id="L40">        return new Tuple(merged);</span>
+    }
+
+    /** Sérialise le tuple au format CSV. */
+    public String toCsv(List&lt;String&gt; columns) {
+<span class="nc" id="L45">        return columns.stream()</span>
+<span class="nc" id="L46">                .map(col -&gt; values.getOrDefault(col, &quot;&quot;))</span>
+<span class="nc" id="L47">                .collect(Collectors.joining(&quot;,&quot;));</span>
+    }
+
+    @Override
+    public String toString() {
+<span class="nc" id="L52">        return values.toString();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span></div></body></html>

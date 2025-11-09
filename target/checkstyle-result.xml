@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="8.45.1">
+<file name="C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\main\java\com\uvsq\mma\engine\Join.java">
+</file>
+<file name="C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\main\java\com\uvsq\mma\engine\Operator.java">
+</file>
+<file name="C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\main\java\com\uvsq\mma\engine\Project.java">
+</file>
+<file name="C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\main\java\com\uvsq\mma\engine\Scan.java">
+</file>
+<file name="C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\main\java\com\uvsq\mma\engine\Select.java">
+</file>
+<file name="C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\main\java\com\uvsq\mma\engine\SimplePredicate.java">
+</file>
+<file name="C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\main\java\com\uvsq\mma\io\CsvUtils.java">
+</file>
+<file name="C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\main\java\com\uvsq\mma\Main.java">
+</file>
+<file name="C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\main\java\com\uvsq\mma\model\Row.java">
+</file>
+<file name="C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\main\java\com\uvsq\mma\model\Table.java">
+</file>
+<file name="C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\main\java\com\uvsq\mma\model\Tuple.java">
+</file>
+<file name="C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\main\java\com\uvsq\mma\parser\AlgParser.java">
+</file>
+<file name="C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\main\java\com\uvsq\mma\parser\JsonPlanParser.java">
+</file>
+</checkstyle>

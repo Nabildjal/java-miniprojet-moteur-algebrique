@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Main.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TD4 Mini Moteur Algébrique</a> &gt; <a href="index.source.html" class="el_package">com.uvsq.mma</a> &gt; <span class="el_source">Main.java</span></div><h1>Main.java</h1><pre class="source lang-java linenums">package com.uvsq.mma;
+
+import com.uvsq.mma.io.CsvUtils;
+import com.uvsq.mma.model.Row;
+import com.uvsq.mma.model.Table;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Classe principale pour exécuter le mini moteur algébrique.
+ */
+<span class="nc" id="L15">public class Main {</span>
+
+    public static void main(String[] args) throws IOException {
+<span class="nc" id="L18">        System.out.println(&quot;=== TD4 Mini Moteur Algébrique ===&quot;);</span>
+
+        // Définition des colonnes
+<span class="nc" id="L21">        List&lt;String&gt; columns = List.of(&quot;id&quot;, &quot;nom&quot;, &quot;age&quot;);</span>
+<span class="nc" id="L22">        Table table = new Table(columns);</span>
+
+        // ✅ Création correcte des lignes avec des objets Row
+<span class="nc" id="L25">        table.addRow(new Row(Map.of(&quot;id&quot;, &quot;1&quot;, &quot;nom&quot;, &quot;Alice&quot;, &quot;age&quot;, &quot;22&quot;)));</span>
+<span class="nc" id="L26">        table.addRow(new Row(Map.of(&quot;id&quot;, &quot;2&quot;, &quot;nom&quot;, &quot;Bob&quot;, &quot;age&quot;, &quot;25&quot;)));</span>
+
+        // Sauvegarde au format CSV
+<span class="nc" id="L29">        File outFile = new File(&quot;results/output.csv&quot;);</span>
+<span class="nc" id="L30">        CsvUtils.writeTableToCsv(table, outFile);</span>
+
+<span class="nc" id="L32">        System.out.println(&quot;✅ Table écrite dans : &quot; + outFile.getAbsolutePath());</span>
+<span class="nc" id="L33">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span></div></body></html>

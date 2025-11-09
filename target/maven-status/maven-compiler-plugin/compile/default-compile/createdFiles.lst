@@ -1,0 +1,13 @@
+com\uvsq\mma\parser\AlgParser.class
+com\uvsq\mma\Main.class
+com\uvsq\mma\engine\Operator.class
+com\uvsq\mma\engine\Project.class
+com\uvsq\mma\model\Row.class
+com\uvsq\mma\engine\Select.class
+com\uvsq\mma\model\Table.class
+com\uvsq\mma\parser\JsonPlanParser.class
+com\uvsq\mma\engine\SimplePredicate.class
+com\uvsq\mma\io\CsvUtils.class
+com\uvsq\mma\model\Tuple.class
+com\uvsq\mma\engine\Join.class
+com\uvsq\mma\engine\Scan.class

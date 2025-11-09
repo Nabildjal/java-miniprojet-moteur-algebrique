@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Scan.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TD4 Mini Moteur Algébrique</a> &gt; <a href="index.source.html" class="el_package">com.uvsq.mma.engine</a> &gt; <span class="el_source">Scan.java</span></div><h1>Scan.java</h1><pre class="source lang-java linenums">package com.uvsq.mma.engine;
+
+import com.uvsq.mma.model.Row;
+import com.uvsq.mma.model.Table;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Opérateur Scan : lit un fichier CSV et produit une Table.
+ */
+public class Scan extends Operator {
+
+    private final String filePath;
+
+<span class="fc" id="L24">    public Scan(String filePath) {</span>
+<span class="fc" id="L25">        this.filePath = filePath;</span>
+<span class="fc" id="L26">    }</span>
+
+    @Override
+    public Table execute() {
+        try {
+            // Lecture depuis le dossier resources si le fichier est intégré au projet
+<span class="fc" id="L32">            InputStream resourceStream = getClass().getClassLoader().getResourceAsStream(filePath);</span>
+
+<span class="pc bpc" id="L34" title="1 of 2 branches missed.">            if (resourceStream != null) {</span>
+<span class="fc" id="L35">                try (BufferedReader reader = new BufferedReader(new InputStreamReader(resourceStream))) {</span>
+<span class="fc" id="L36">                    return readCsv(reader);</span>
+                }
+            }
+
+            // Lecture depuis un fichier local (externe)
+<span class="nc" id="L41">            Path localPath = Path.of(filePath);</span>
+<span class="nc bnc" id="L42" title="All 2 branches missed.">            if (Files.exists(localPath)) {</span>
+<span class="nc" id="L43">                try (BufferedReader reader = Files.newBufferedReader(localPath)) {</span>
+<span class="nc" id="L44">                    return readCsv(reader);</span>
+                }
+            }
+
+<span class="nc" id="L48">            throw new IOException(&quot;Fichier introuvable : &quot; + filePath);</span>
+
+<span class="nc" id="L50">        } catch (IOException e) {</span>
+<span class="nc" id="L51">            throw new RuntimeException(&quot;Erreur lors de la lecture du fichier CSV : &quot; + filePath, e);</span>
+        }
+    }
+
+    /**
+     * Lit le contenu du CSV et le transforme en Table.
+     */
+    private Table readCsv(BufferedReader reader) throws IOException {
+<span class="fc" id="L59">        String headerLine = reader.readLine();</span>
+<span class="pc bpc" id="L60" title="1 of 2 branches missed.">        if (headerLine == null) {</span>
+<span class="nc" id="L61">            throw new IOException(&quot;Fichier vide : &quot; + filePath);</span>
+        }
+
+<span class="fc" id="L64">        List&lt;String&gt; columns = Arrays.asList(headerLine.split(&quot;,&quot;));</span>
+<span class="fc" id="L65">        Table table = new Table(columns);</span>
+
+        String line;
+<span class="fc bfc" id="L68" title="All 2 branches covered.">        while ((line = reader.readLine()) != null) {</span>
+<span class="fc" id="L69">            String[] values = line.split(&quot;,&quot;);</span>
+<span class="fc" id="L70">            Map&lt;String, String&gt; rowValues = new LinkedHashMap&lt;&gt;();</span>
+<span class="pc bpc" id="L71" title="1 of 4 branches missed.">            for (int i = 0; i &lt; columns.size() &amp;&amp; i &lt; values.length; i++) {</span>
+<span class="fc" id="L72">                rowValues.put(columns.get(i), values[i]);</span>
+            }
+<span class="fc" id="L74">            table.addRow(new Row(rowValues));</span>
+<span class="fc" id="L75">        }</span>
+
+<span class="fc" id="L77">        return table;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span></div></body></html>
