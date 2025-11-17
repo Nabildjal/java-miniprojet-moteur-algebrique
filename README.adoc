@@ -1,6 +1,6 @@
 = Un Mini Moteur Algébrique
 
-Remplir BELMAHDI, Abdeldjalil, 22505958, 31
+Remplir _BELHARBI, SALAHEDDINE, 22501023, 102
 
 
 **Notez** Des avenants et/ou clarifications à ce projet seront publiés  http://persee.prism.uvsq.fr/pub/cp/td/td4/alg_avenants.html[ici]. Vous serez prévenu par mail.

@@ -3,24 +3,3 @@
 /workspace.xml
 # Editor-based HTTP Client requests
 /httpRequests/
-# Maven
-target/
-!.mvn/wrapper/maven-wrapper.jar
-
-# Build output
-*.class
-*.jar
-*.log
-
-# IDE
-.idea/
-.vscode/
-*.iml
-*.swp
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Results folder (generated at runtime)
-results/

@@ -1,9 +1,4 @@
-com\uvsq\mma\engine\parser\JsonPlanParserTest.class
-com\uvsq\mma\engine\JoinTest.class
-com\uvsq\mma\engine\ProjectTest.class
-com\uvsq\mma\engine\OperatorTest$1.class
-com\uvsq\mma\engine\OperatorTest.class
-com\uvsq\mma\model\TableRowTest.class
-com\uvsq\mma\engine\TableOperatorWrapper.class
-com\uvsq\mma\engine\SelectTest.class
-com\uvsq\mma\engine\ScanTest.class
+fr\uvsq\mma\model\TableTest.class
+fr\uvsq\mma\operators\SelectTest.class
+fr\uvsq\mma\BasicTest.class
+fr\uvsq\mma\model\RowTest.class

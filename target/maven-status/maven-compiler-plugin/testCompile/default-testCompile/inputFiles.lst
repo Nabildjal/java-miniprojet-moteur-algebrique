@@ -1,8 +1,4 @@
-C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\test\java\com\uvsq\mma\engine\ProjectTest.java
-C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\test\java\com\uvsq\mma\engine\JoinTest.java
-C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\test\java\com\uvsq\mma\engine\SelectTest.java
-C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\test\java\com\uvsq\mma\engine\parser\JsonPlanParserTest.java
-C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\test\java\com\uvsq\mma\engine\OperatorTest.java
-C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\test\java\com\uvsq\mma\engine\ScanTest.java
-C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\test\java\com\uvsq\mma\model\TableRowTest.java
-C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\test\java\com\uvsq\mma\engine\TableOperatorWrapper.java
+C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\test\java\fr\uvsq\mma\operators\SelectTest.java
+C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\test\java\fr\uvsq\mma\BasicTest.java
+C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\test\java\fr\uvsq\mma\model\TableTest.java
+C:\Users\nabi2\td4-miniprojet-uvsq22505958\src\test\java\fr\uvsq\mma\model\RowTest.java
