@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Table.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">td4-miniprojet</a> &gt; <a href="index.source.html" class="el_package">fr.uvsq.mma.model</a> &gt; <span class="el_source">Table.java</span></div><h1>Table.java</h1><pre class="source lang-java linenums">package fr.uvsq.mma.model;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
+
+public class Table {
+    private final String name;
+    private final List&lt;String&gt; columns;
+    private final List&lt;Row&gt; rows;
+    
+<span class="fc" id="L13">    public Table(String name, List&lt;String&gt; columns) {</span>
+<span class="fc" id="L14">        this.name = Objects.requireNonNull(name, &quot;Table name cannot be null&quot;);</span>
+<span class="fc" id="L15">        this.columns = new ArrayList&lt;&gt;(Objects.requireNonNull(columns, &quot;Columns cannot be null&quot;));</span>
+<span class="fc" id="L16">        this.rows = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L17">    }</span>
+    
+    public void addRow(Row row) {
+<span class="fc bfc" id="L20" title="All 2 branches covered.">        if (row.size() != columns.size()) {</span>
+<span class="fc" id="L21">            throw new IllegalArgumentException(</span>
+<span class="fc" id="L22">                String.format(&quot;Row size (%d) must match number of columns (%d)&quot;, </span>
+<span class="fc" id="L23">                    row.size(), columns.size()));</span>
+        }
+<span class="fc" id="L25">        rows.add(row);</span>
+<span class="fc" id="L26">    }</span>
+    
+    public void addRow(List&lt;String&gt; values) {
+<span class="fc" id="L29">        addRow(new Row(values));</span>
+<span class="fc" id="L30">    }</span>
+    
+    // CORRECTION : Retourne une copie modifiable pour l'itération
+    public List&lt;Row&gt; getRows() {
+<span class="fc" id="L34">        return new ArrayList&lt;&gt;(rows); // Copie modifiable</span>
+    }
+    
+<span class="fc" id="L37">    public String getName() { return name; }</span>
+<span class="fc" id="L38">    public List&lt;String&gt; getColumns() { return Collections.unmodifiableList(columns); }</span>
+    
+    public int getColumnIndex(String columnName) {
+<span class="fc" id="L41">        int index = columns.indexOf(columnName);</span>
+<span class="fc bfc" id="L42" title="All 2 branches covered.">        if (index == -1) {</span>
+<span class="fc" id="L43">            throw new IllegalArgumentException(&quot;Column not found: &quot; + columnName);</span>
+        }
+<span class="fc" id="L45">        return index;</span>
+    }
+    
+    public boolean hasColumn(String columnName) {
+<span class="fc" id="L49">        return columns.contains(columnName);</span>
+    }
+    
+    public int getRowCount() {
+<span class="fc" id="L53">        return rows.size();</span>
+    }
+    
+    public int getColumnCount() {
+<span class="fc" id="L57">        return columns.size();</span>
+    }
+    
+    @Override
+    public String toString() {
+<span class="nc" id="L62">        return String.format(&quot;Table{name='%s', columns=%s, rows=%d}&quot;, </span>
+<span class="nc" id="L63">            name, columns, rows.size());</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

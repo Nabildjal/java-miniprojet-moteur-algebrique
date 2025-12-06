@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CsvWriter.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">td4-miniprojet</a> &gt; <a href="index.source.html" class="el_package">fr.uvsq.mma.io</a> &gt; <span class="el_source">CsvWriter.java</span></div><h1>CsvWriter.java</h1><pre class="source lang-java linenums">package fr.uvsq.mma.io;
+
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+
+import fr.uvsq.mma.model.Row;
+import fr.uvsq.mma.model.Table;
+
+/**
+ * Écrit les tables dans des fichiers CSV.
+ */
+<span class="nc" id="L15">public class CsvWriter {</span>
+    
+    public void writeTable(Table table, Path outputPath) throws IOException {
+        // Créer le dossier results s'il n'existe pas
+<span class="nc" id="L19">        Path parentDir = outputPath.getParent();</span>
+<span class="nc bnc" id="L20" title="All 4 branches missed.">        if (parentDir != null &amp;&amp; !Files.exists(parentDir)) {</span>
+<span class="nc" id="L21">            Files.createDirectories(parentDir);</span>
+        }
+        
+<span class="nc" id="L24">        try (BufferedWriter writer = Files.newBufferedWriter(outputPath)) {</span>
+            // Écrire l'en-tête
+<span class="nc" id="L26">            List&lt;String&gt; columns = table.getColumns();</span>
+<span class="nc" id="L27">            writer.write(String.join(&quot;,&quot;, columns));</span>
+<span class="nc" id="L28">            writer.newLine();</span>
+            
+            // Écrire les données
+<span class="nc bnc" id="L31" title="All 2 branches missed.">            for (Row row : table.getRows()) {</span>
+<span class="nc" id="L32">                writer.write(row.toString()); // Row.toString() retourne déjà les valeurs séparées par des virgules</span>
+<span class="nc" id="L33">                writer.newLine();</span>
+<span class="nc" id="L34">            }</span>
+        }
+<span class="nc" id="L36">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

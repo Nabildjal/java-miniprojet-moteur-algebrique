@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Main.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">td4-miniprojet</a> &gt; <a href="index.source.html" class="el_package">fr.uvsq.mma</a> &gt; <span class="el_source">Main.java</span></div><h1>Main.java</h1><pre class="source lang-java linenums">package fr.uvsq.mma;
+
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
+import fr.uvsq.mma.io.CsvWriter;
+import fr.uvsq.mma.model.Table;
+import fr.uvsq.mma.operators.Operator;
+import fr.uvsq.mma.parser.AlgToJsonTranslator;
+import fr.uvsq.mma.parser.JsonQueryParser;
+
+<span class="nc" id="L12">public class Main {</span>
+    public static void main(String[] args) {
+<span class="nc bnc" id="L14" title="All 2 branches missed.">        if (args.length == 0) {</span>
+<span class="nc" id="L15">            System.out.println(&quot;Usage: java -jar mma.jar &lt;fichier-requete&gt;&quot;);</span>
+<span class="nc" id="L16">            System.out.println(&quot;Exemple: java -jar mma.jar requete.json&quot;);</span>
+<span class="nc" id="L17">            System.out.println(&quot;Exemple: java -jar mma.jar requete.alg&quot;);</span>
+<span class="nc" id="L18">            return;</span>
+        }
+        
+<span class="nc" id="L21">        String filename = args[0];</span>
+<span class="nc" id="L22">        System.out.println(&quot;Traitement du fichier: &quot; + filename);</span>
+        
+        try {
+<span class="nc bnc" id="L25" title="All 2 branches missed.">            if (filename.endsWith(&quot;.json&quot;)) {</span>
+<span class="nc" id="L26">                processJsonQuery(filename);</span>
+<span class="nc bnc" id="L27" title="All 2 branches missed.">            } else if (filename.endsWith(&quot;.alg&quot;)) {</span>
+<span class="nc" id="L28">                processAlgQuery(filename);</span>
+            } else {
+<span class="nc" id="L30">                System.out.println(&quot;Format non supporte: &quot; + filename);</span>
+<span class="nc" id="L31">                System.out.println(&quot;Formats supportes: .json, .alg&quot;);</span>
+            }
+<span class="nc" id="L33">        } catch (Exception e) {</span>
+<span class="nc" id="L34">            System.err.println(&quot;Erreur: &quot; + e.getMessage());</span>
+<span class="nc" id="L35">            e.printStackTrace();</span>
+<span class="nc" id="L36">        }</span>
+<span class="nc" id="L37">    }</span>
+    
+    private static void processJsonQuery(String filename) {
+        try {
+<span class="nc" id="L41">            System.out.println(&quot;Parsing de la requete JSON: &quot; + filename);</span>
+            
+<span class="nc" id="L43">            JsonQueryParser parser = new JsonQueryParser();</span>
+<span class="nc" id="L44">            Operator queryPlan = parser.parseQuery(filename);</span>
+            
+<span class="nc" id="L46">            System.out.println(&quot;Execution du plan de requete...&quot;);</span>
+<span class="nc" id="L47">            Table result = queryPlan.execute();</span>
+            
+<span class="nc" id="L49">            System.out.println(&quot;Resultat: &quot; + result.getRowCount() + &quot; lignes&quot;);</span>
+            
+            // Creer le dossier results s'il n'existe pas
+<span class="nc" id="L52">            Path resultsDir = Paths.get(&quot;results&quot;);</span>
+<span class="nc bnc" id="L53" title="All 2 branches missed.">            if (!resultsDir.toFile().exists()) {</span>
+<span class="nc" id="L54">                resultsDir.toFile().mkdirs();</span>
+            }
+            
+            // Ecrire le resultat
+<span class="nc" id="L58">            Path outputPath = Paths.get(&quot;results/output.csv&quot;);</span>
+<span class="nc" id="L59">            CsvWriter writer = new CsvWriter();</span>
+<span class="nc" id="L60">            writer.writeTable(result, outputPath);</span>
+            
+<span class="nc" id="L62">            System.out.println(&quot;Resultat ecrit dans: &quot; + outputPath);</span>
+<span class="nc" id="L63">            System.out.println(&quot;Requete executee avec succes !&quot;);</span>
+            
+<span class="nc" id="L65">        } catch (Exception e) {</span>
+<span class="nc" id="L66">            System.err.println(&quot;Erreur lors du traitement JSON: &quot; + e.getMessage());</span>
+<span class="nc" id="L67">            e.printStackTrace();</span>
+<span class="nc" id="L68">        }</span>
+<span class="nc" id="L69">    }</span>
+    
+    private static void processAlgQuery(String filename) {
+        try {
+<span class="nc" id="L73">            System.out.println(&quot;Traduction du fichier ALG: &quot; + filename);</span>
+            
+<span class="nc" id="L75">            AlgToJsonTranslator translator = new AlgToJsonTranslator();</span>
+<span class="nc" id="L76">            translator.translate(filename);</span>
+            
+<span class="nc" id="L78">            String jsonFilename = filename.replace(&quot;.alg&quot;, &quot;.json&quot;);</span>
+<span class="nc" id="L79">            System.out.println(&quot;Traduction terminee: &quot; + jsonFilename);</span>
+<span class="nc" id="L80">            System.out.println(&quot;Le fichier JSON a ete cree. Utilisez-le pour executer la requete.&quot;);</span>
+            
+<span class="nc" id="L82">        } catch (Exception e) {</span>
+<span class="nc" id="L83">            System.err.println(&quot;Erreur lors de la traduction ALG: &quot; + e.getMessage());</span>
+<span class="nc" id="L84">            e.printStackTrace();</span>
+<span class="nc" id="L85">        }</span>
+<span class="nc" id="L86">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
