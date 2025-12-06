@@ -1,6 +1,6 @@
 = Un Mini Moteur Algébrique
 
-Remplir _BELHARBI, SALAHEDDINE, 22501023, 102
+Remplir Belmahdi, Abdeldjalil, 22505958, 31
 
 
 **Notez** Des avenants et/ou clarifications à ce projet seront publiés  http://persee.prism.uvsq.fr/pub/cp/td/td4/alg_avenants.html[ici]. Vous serez prévenu par mail.
@@ -188,7 +188,7 @@ La requête `optJoin.json` equivaut à la traduction suivante :
 
 [source,bash]
 ----
-$ cat optJoin.alg 
+$ cat optJoin.alg
 users: users.csv
 orders: orders.csv
 
@@ -233,24 +233,92 @@ R = PROJ R2 name amount
 == À compléter ici:
 
 > Quelles bibliothèques ont été utilisées et pourquoi ?
+JUnit 5.9.1 : Pour les tests unitaires,
 
-> Décrire les relations d'héritage ou autres entre vos classes
+Jackson Databind 2.15.2 : Pour parser les fichiers JSON,
 
+Maven plugins :
+maven-compiler-plugin pour Java 17,
+maven-assembly-plugin pour créer un JAR avec dépendances,
+maven-checkstyle-plugin pour vérifier le style de code,
+jacoco-maven-plugin pour la couverture de code,
+> Décrire les relations d'héritage ou autres entre vos classes,
+Classes mettant en œuvre Operator : Scan, Select, Project, Join
+Motif Composite : Un opérateur peut inclure d'autres opérateurs (ex. : Select reçoit une entrée de type Operator)
+Types de données : Table est composée de Row, et Row est composée de String
 > Quel est le rôle des différentes classes ?
-
+La classe Main est le point d'entrée principal. Elle détecte le format du fichier de requête (.json ou .alg) et coordonne l'exécution des différentes étapes du programme.
+Table et Row : Représentation mémoire des tables CSV
+Opérateurs : Implémentation des opérations algébriques
+JsonQueryParser : Conversion JSON vers arbre d'opérateurs
+AlgToJsonTranslator : Conversion .alg vers JSON
+CsvReader et CsvWriter : Lecture et écriture des fichiers CSV
 > Pourquoi Json est bien/pas bien adapté pour l'interprétation un plan d'execution ?
-
+Bien adapté parceque :
+Structure hiérarchique naturelle pour les arbres d'opérations
+Lisible et éditable par des humains
+Standard largement supporté
+Permet la sérialisation et désérialisation facile
+Limites :
+Syntaxe verbeuse pour des requêtes simples
+Pas de validation de schéma intégrée
 > Quelles classes avez vous utilisées pour la lecture d'un Json ?
-
+JsonNode : Représentation arborescente du JSON
+Mise en œuvre du pattern Builder dans PlanNode pour une construction par enchaînement fluide.
 > Comment consulter le rapport de couverture de code par les tests ?
-
+Exécutez mvn clean test jacoco:report, puis ouvrez le fichier target/site/jacoco/index.html dans votre navigateur.
 > Quels avantages apporte une approche de programmation non impérative, mais fonctionnelle, pour l'évaluation des requêtes dans votre projet ?
 
+Immuabilité : Aucun effet de bord, ce qui simplifie le débogage.
+Composition : Les opérateurs s’assemblent naturellement les uns avec les autres.
+Évaluation paresseuse possible : Permet des optimisations futures.
+Parallélisation facilitée : Absence d’état partagé entre les opérateurs.
+
 > Y a-t-il des bibliothèques Java qui permettraient de lire un fichier CSV et de l'instancier comme une collection ?
-
+OpenCSV : Lecture/écriture CSV avancée
+Jackson Dataformat CSV : Utilise Jackson pour CSV
+Apache Commons CSV : Solution légère et robust
 > Comment avez-vous géré la variabilité du nombre de colonnes dans une table représentée dans une collection ?
-
+Liste dynamique : Row utilise List<String> pour ses valeurs, et Table utilise List<String> pour ses noms de colonnes.
+Validation des données : À chaque ajout d'une Row, le système vérifie que son nombre d'éléments correspond au nombre de colonnes défini dans la Table.
+Accès par nom ou index : Une méthode getColumnIndex(String columnName) permet de convertir un nom de colonne en position (index) pour un accès efficace aux données.
+Flexibilité du schéma : Aucune limite prédéfinie sur le nombre de colonnes ; la structure s'adapte dynamiquement aux données.
 > Quelles évolutions peut-on envisager ?
+Pistes d'amélioration et d'évolution du système :
+
+Optimisations :
+
+Indexation pour accélérer les recherches,
+
+Évaluation paresseuse pour éviter les calculs inutiles,
+
+Mise en cache des résultats intermédiaires,
+
+Nouveaux opérateurs :
+
+Ajout d'opérateurs ensemblistes (UNION, INTERSECT),
+
+Opérateurs d'agrégation (GROUP BY),
+
+Opérateur de tri (SORT),
+
+Interface utilisateur :
+
+Développement d'une interface graphique pour visualiser les plans d'exécution,
+
+Support de langage :
+
+Intégration d'un parser SQL pour traduire les requêtes SQL en arbre d'opérateurs,
+
+Persistance avancée :
+
+Sauvegarde et chargement de tables optimisées (avec index pré-calculés),
+
+Architecture distribuée :
+
+Exécution distribuée sur plusieurs nœuds pour le traitement de très grandes tables,
+
+
 
 == Références
 * Quelques bibliothèques :
