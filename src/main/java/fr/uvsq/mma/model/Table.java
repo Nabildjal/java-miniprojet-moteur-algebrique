@@ -29,25 +29,31 @@ public class Table {
         addRow(new Row(values));
     }
     
-    // CORRECTION : Retourne une copie modifiable pour l'itération
+    
     public List<Row> getRows() {
-        return new ArrayList<>(rows); // Copie modifiable
+        return new ArrayList<>(rows); 
     }
     
     public String getName() { return name; }
     public List<String> getColumns() { return Collections.unmodifiableList(columns); }
     
     public int getColumnIndex(String columnName) {
-        int index = columns.indexOf(columnName);
-        if (index == -1) {
-            throw new IllegalArgumentException("Column not found: " + columnName);
+    for (int i = 0; i < columns.size(); i++) {
+        if (columns.get(i).equalsIgnoreCase(columnName)) {
+            return i;
         }
-        return index;
     }
+    throw new IllegalArgumentException("Column not found: " + columnName);
+}
     
     public boolean hasColumn(String columnName) {
-        return columns.contains(columnName);
+    for (String col : columns) {
+        if (col.equalsIgnoreCase(columnName)) {
+            return true;
+        }
     }
+    return false;
+}
     
     public int getRowCount() {
         return rows.size();

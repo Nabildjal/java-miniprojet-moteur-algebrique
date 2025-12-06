@@ -5,10 +5,7 @@ import java.util.function.Predicate;
 import fr.uvsq.mma.model.Row;
 import fr.uvsq.mma.model.Table;
 
-/**
- * Opérateur SELECT - filtre les lignes selon un prédicat.
- * Approche fonctionnelle avec Predicate.
- */
+
 public class Select implements Operator {
     private final Operator input;
     private final String columnName;
@@ -26,7 +23,7 @@ public class Select implements Operator {
     public Table execute() {
         Table inputTable = input.execute();
         
-        // Vérifier que la colonne existe
+        
         if (!inputTable.hasColumn(columnName)) {
             throw new IllegalArgumentException("Column '" + columnName + "' not found in table");
         }
@@ -62,13 +59,14 @@ public class Select implements Operator {
         };
     }
     
-    private int tryCompareNumbers(String a, String b) {
-        try {
-            double numA = Double.parseDouble(a);
-            double numB = Double.parseDouble(b);
-            return Double.compare(numA, numB);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Cannot compare non-numeric values with < or >: " + a + " and " + b);
-        }
+   private int tryCompareNumbers(String a, String b) {
+    try {
+        double numA = Double.parseDouble(a);
+        double numB = Double.parseDouble(b);
+        return Double.compare(numA, numB);
+    } catch (NumberFormatException e) {
+        
+        return a.compareTo(b);
     }
+}
 }

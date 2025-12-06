@@ -1,7 +1,9 @@
 package fr.uvsq.mma.operators;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import fr.uvsq.mma.model.Row;
 import fr.uvsq.mma.model.Table;
@@ -24,7 +26,8 @@ public class Join implements Operator {
     public Table execute() {
         Table leftTable = left.execute();
         Table rightTable = right.execute();
-       
+        
+        
         if (!leftTable.hasColumn(leftColumn)) {
             throw new IllegalArgumentException("Left column '" + leftColumn + "' not found");
         }
@@ -35,11 +38,11 @@ public class Join implements Operator {
         int leftColumnIndex = leftTable.getColumnIndex(leftColumn);
         int rightColumnIndex = rightTable.getColumnIndex(rightColumn);
         
-      
+        
         List<String> resultColumns = createResultColumns(leftTable, rightTable);
         Table result = new Table("join_result", resultColumns);
         
-        
+
         for (Row leftRow : leftTable.getRows()) {
             String leftValue = leftRow.getValue(leftColumnIndex);
             
@@ -47,7 +50,7 @@ public class Join implements Operator {
                 String rightValue = rightRow.getValue(rightColumnIndex);
                 
                 if (leftValue.equals(rightValue)) {
-                    // Fusionner les lignes
+                    
                     Row joinedRow = mergeRows(leftRow, rightRow, rightColumnIndex);
                     result.addRow(joinedRow.getValues());
                 }
@@ -59,15 +62,27 @@ public class Join implements Operator {
     
    private List<String> createResultColumns(Table leftTable, Table rightTable) {
     List<String> columns = new ArrayList<>();
+    Set<String> columnNames = new HashSet<>();
     
-    // Ajouter toutes les colonnes de la table gauche
-    columns.addAll(leftTable.getColumns());
     
-    // Ajouter les colonnes de la table droite (sauf la colonne de jointure)
-    // La colonne de jointure droite est stockée dans this.rightColumn
+    for (String leftCol : leftTable.getColumns()) {
+        String colName = leftCol;
+        if (rightTable.hasColumn(leftCol)) {
+            colName = "left." + leftCol;
+        }
+        columns.add(colName);
+        columnNames.add(colName.toLowerCase());
+    }
+    
+    
     for (String rightCol : rightTable.getColumns()) {
         if (!rightCol.equals(rightColumn)) {
-            columns.add(rightCol);
+            String colName = rightCol;
+            
+            if (leftTable.hasColumn(rightCol)) {
+                colName = "right." + rightCol; 
+            }
+            columns.add(colName);
         }
     }
     
@@ -77,12 +92,12 @@ public class Join implements Operator {
     private Row mergeRows(Row leftRow, Row rightRow, int skipColumnIndex) {
     List<String> mergedValues = new ArrayList<>();
     
-    // Ajouter toutes les valeurs de la ligne gauche
+
     for (int i = 0; i < leftRow.size(); i++) {
         mergedValues.add(leftRow.getValue(i));
     }
     
-    // Ajouter les valeurs de la ligne droite (sauf la colonne de jointure dupliquée)
+
     for (int i = 0; i < rightRow.size(); i++) {
         if (i != skipColumnIndex) {
             mergedValues.add(rightRow.getValue(i));

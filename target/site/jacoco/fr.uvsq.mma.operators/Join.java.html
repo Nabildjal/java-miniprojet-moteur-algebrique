@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Join.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">td4-miniprojet</a> &gt; <a href="index.source.html" class="el_package">fr.uvsq.mma.operators</a> &gt; <span class="el_source">Join.java</span></div><h1>Join.java</h1><pre class="source lang-java linenums">package fr.uvsq.mma.operators;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import fr.uvsq.mma.model.Row;
 import fr.uvsq.mma.model.Table;
@@ -13,83 +15,96 @@ public class Join implements Operator {
     private final String leftColumn;
     private final String rightColumn;
     
-<span class="nc" id="L16">    public Join(Operator left, Operator right, String leftColumn, String rightColumn) {</span>
-<span class="nc" id="L17">        this.left = left;</span>
-<span class="nc" id="L18">        this.right = right;</span>
-<span class="nc" id="L19">        this.leftColumn = leftColumn;</span>
-<span class="nc" id="L20">        this.rightColumn = rightColumn;</span>
-<span class="nc" id="L21">    }</span>
+<span class="nc" id="L18">    public Join(Operator left, Operator right, String leftColumn, String rightColumn) {</span>
+<span class="nc" id="L19">        this.left = left;</span>
+<span class="nc" id="L20">        this.right = right;</span>
+<span class="nc" id="L21">        this.leftColumn = leftColumn;</span>
+<span class="nc" id="L22">        this.rightColumn = rightColumn;</span>
+<span class="nc" id="L23">    }</span>
     
     @Override
     public Table execute() {
-<span class="nc" id="L25">        Table leftTable = left.execute();</span>
-<span class="nc" id="L26">        Table rightTable = right.execute();</span>
-       
-<span class="nc bnc" id="L28" title="All 2 branches missed.">        if (!leftTable.hasColumn(leftColumn)) {</span>
-<span class="nc" id="L29">            throw new IllegalArgumentException(&quot;Left column '&quot; + leftColumn + &quot;' not found&quot;);</span>
+<span class="nc" id="L27">        Table leftTable = left.execute();</span>
+<span class="nc" id="L28">        Table rightTable = right.execute();</span>
+        
+        
+<span class="nc bnc" id="L31" title="All 2 branches missed.">        if (!leftTable.hasColumn(leftColumn)) {</span>
+<span class="nc" id="L32">            throw new IllegalArgumentException(&quot;Left column '&quot; + leftColumn + &quot;' not found&quot;);</span>
         }
-<span class="nc bnc" id="L31" title="All 2 branches missed.">        if (!rightTable.hasColumn(rightColumn)) {</span>
-<span class="nc" id="L32">            throw new IllegalArgumentException(&quot;Right column '&quot; + rightColumn + &quot;' not found&quot;);</span>
+<span class="nc bnc" id="L34" title="All 2 branches missed.">        if (!rightTable.hasColumn(rightColumn)) {</span>
+<span class="nc" id="L35">            throw new IllegalArgumentException(&quot;Right column '&quot; + rightColumn + &quot;' not found&quot;);</span>
         }
         
-<span class="nc" id="L35">        int leftColumnIndex = leftTable.getColumnIndex(leftColumn);</span>
-<span class="nc" id="L36">        int rightColumnIndex = rightTable.getColumnIndex(rightColumn);</span>
-        
-      
-<span class="nc" id="L39">        List&lt;String&gt; resultColumns = createResultColumns(leftTable, rightTable);</span>
-<span class="nc" id="L40">        Table result = new Table(&quot;join_result&quot;, resultColumns);</span>
+<span class="nc" id="L38">        int leftColumnIndex = leftTable.getColumnIndex(leftColumn);</span>
+<span class="nc" id="L39">        int rightColumnIndex = rightTable.getColumnIndex(rightColumn);</span>
         
         
-<span class="nc bnc" id="L43" title="All 2 branches missed.">        for (Row leftRow : leftTable.getRows()) {</span>
-<span class="nc" id="L44">            String leftValue = leftRow.getValue(leftColumnIndex);</span>
+<span class="nc" id="L42">        List&lt;String&gt; resultColumns = createResultColumns(leftTable, rightTable);</span>
+<span class="nc" id="L43">        Table result = new Table(&quot;join_result&quot;, resultColumns);</span>
+        
+
+<span class="nc bnc" id="L46" title="All 2 branches missed.">        for (Row leftRow : leftTable.getRows()) {</span>
+<span class="nc" id="L47">            String leftValue = leftRow.getValue(leftColumnIndex);</span>
             
-<span class="nc bnc" id="L46" title="All 2 branches missed.">            for (Row rightRow : rightTable.getRows()) {</span>
-<span class="nc" id="L47">                String rightValue = rightRow.getValue(rightColumnIndex);</span>
+<span class="nc bnc" id="L49" title="All 2 branches missed.">            for (Row rightRow : rightTable.getRows()) {</span>
+<span class="nc" id="L50">                String rightValue = rightRow.getValue(rightColumnIndex);</span>
                 
-<span class="nc bnc" id="L49" title="All 2 branches missed.">                if (leftValue.equals(rightValue)) {</span>
-                    // Fusionner les lignes
-<span class="nc" id="L51">                    Row joinedRow = mergeRows(leftRow, rightRow, rightColumnIndex);</span>
-<span class="nc" id="L52">                    result.addRow(joinedRow.getValues());</span>
+<span class="nc bnc" id="L52" title="All 2 branches missed.">                if (leftValue.equals(rightValue)) {</span>
+                    
+<span class="nc" id="L54">                    Row joinedRow = mergeRows(leftRow, rightRow, rightColumnIndex);</span>
+<span class="nc" id="L55">                    result.addRow(joinedRow.getValues());</span>
                 }
-<span class="nc" id="L54">            }</span>
-<span class="nc" id="L55">        }</span>
+<span class="nc" id="L57">            }</span>
+<span class="nc" id="L58">        }</span>
         
-<span class="nc" id="L57">        return result;</span>
+<span class="nc" id="L60">        return result;</span>
     }
     
    private List&lt;String&gt; createResultColumns(Table leftTable, Table rightTable) {
-<span class="nc" id="L61">    List&lt;String&gt; columns = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L64">    List&lt;String&gt; columns = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L65">    Set&lt;String&gt; columnNames = new HashSet&lt;&gt;();</span>
     
-    // Ajouter toutes les colonnes de la table gauche
-<span class="nc" id="L64">    columns.addAll(leftTable.getColumns());</span>
     
-    // Ajouter les colonnes de la table droite (sauf la colonne de jointure)
-    // La colonne de jointure droite est stockée dans this.rightColumn
-<span class="nc bnc" id="L68" title="All 2 branches missed.">    for (String rightCol : rightTable.getColumns()) {</span>
-<span class="nc bnc" id="L69" title="All 2 branches missed.">        if (!rightCol.equals(rightColumn)) {</span>
-<span class="nc" id="L70">            columns.add(rightCol);</span>
+<span class="nc bnc" id="L68" title="All 2 branches missed.">    for (String leftCol : leftTable.getColumns()) {</span>
+<span class="nc" id="L69">        String colName = leftCol;</span>
+<span class="nc bnc" id="L70" title="All 2 branches missed.">        if (rightTable.hasColumn(leftCol)) {</span>
+<span class="nc" id="L71">            colName = &quot;left.&quot; + leftCol;</span>
         }
-<span class="nc" id="L72">    }</span>
+<span class="nc" id="L73">        columns.add(colName);</span>
+<span class="nc" id="L74">        columnNames.add(colName.toLowerCase());</span>
+<span class="nc" id="L75">    }</span>
     
-<span class="nc" id="L74">    return columns;</span>
+    
+<span class="nc bnc" id="L78" title="All 2 branches missed.">    for (String rightCol : rightTable.getColumns()) {</span>
+<span class="nc bnc" id="L79" title="All 2 branches missed.">        if (!rightCol.equals(rightColumn)) {</span>
+<span class="nc" id="L80">            String colName = rightCol;</span>
+            
+<span class="nc bnc" id="L82" title="All 2 branches missed.">            if (leftTable.hasColumn(rightCol)) {</span>
+<span class="nc" id="L83">                colName = &quot;right.&quot; + rightCol; </span>
+            }
+<span class="nc" id="L85">            columns.add(colName);</span>
+        }
+<span class="nc" id="L87">    }</span>
+    
+<span class="nc" id="L89">    return columns;</span>
 }
     
     private Row mergeRows(Row leftRow, Row rightRow, int skipColumnIndex) {
-<span class="nc" id="L78">    List&lt;String&gt; mergedValues = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L93">    List&lt;String&gt; mergedValues = new ArrayList&lt;&gt;();</span>
     
-    // Ajouter toutes les valeurs de la ligne gauche
-<span class="nc bnc" id="L81" title="All 2 branches missed.">    for (int i = 0; i &lt; leftRow.size(); i++) {</span>
-<span class="nc" id="L82">        mergedValues.add(leftRow.getValue(i));</span>
+
+<span class="nc bnc" id="L96" title="All 2 branches missed.">    for (int i = 0; i &lt; leftRow.size(); i++) {</span>
+<span class="nc" id="L97">        mergedValues.add(leftRow.getValue(i));</span>
     }
     
-    // Ajouter les valeurs de la ligne droite (sauf la colonne de jointure dupliquée)
-<span class="nc bnc" id="L86" title="All 2 branches missed.">    for (int i = 0; i &lt; rightRow.size(); i++) {</span>
-<span class="nc bnc" id="L87" title="All 2 branches missed.">        if (i != skipColumnIndex) {</span>
-<span class="nc" id="L88">            mergedValues.add(rightRow.getValue(i));</span>
+
+<span class="nc bnc" id="L101" title="All 2 branches missed.">    for (int i = 0; i &lt; rightRow.size(); i++) {</span>
+<span class="nc bnc" id="L102" title="All 2 branches missed.">        if (i != skipColumnIndex) {</span>
+<span class="nc" id="L103">            mergedValues.add(rightRow.getValue(i));</span>
         }
     }
     
-<span class="nc" id="L92">    return new Row(mergedValues);</span>
+<span class="nc" id="L107">    return new Row(mergedValues);</span>
 }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
