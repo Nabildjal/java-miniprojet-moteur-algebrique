@@ -12,44 +12,44 @@ import fr.uvsq.mma.model.Table;
 /**
  * Lit les fichiers CSV et crée des objets Table.
  */
-<span class="nc" id="L15">public class CsvReader {</span>
+<span class="fc" id="L15">public class CsvReader {</span>
     
     public Table readTable(String tableName, Path csvPath) throws IOException {
-<span class="nc" id="L18">        try (BufferedReader reader = Files.newBufferedReader(csvPath)) {</span>
+<span class="fc" id="L18">        try (BufferedReader reader = Files.newBufferedReader(csvPath)) {</span>
             // Lire l'en-tête (première ligne)
-<span class="nc" id="L20">            String headerLine = reader.readLine();</span>
-<span class="nc bnc" id="L21" title="All 2 branches missed.">            if (headerLine == null) {</span>
-<span class="nc" id="L22">                throw new IOException(&quot;Empty CSV file: &quot; + csvPath);</span>
+<span class="fc" id="L20">            String headerLine = reader.readLine();</span>
+<span class="fc bfc" id="L21" title="All 2 branches covered.">            if (headerLine == null) {</span>
+<span class="fc" id="L22">                throw new IOException(&quot;Empty CSV file: &quot; + csvPath);</span>
             }
             
-<span class="nc" id="L25">            List&lt;String&gt; columns = parseCsvLine(headerLine);</span>
-<span class="nc" id="L26">            Table table = new Table(tableName, columns);</span>
+<span class="fc" id="L25">            List&lt;String&gt; columns = parseCsvLine(headerLine);</span>
+<span class="fc" id="L26">            Table table = new Table(tableName, columns);</span>
             
             // Lire les données
             String dataLine;
-<span class="nc bnc" id="L30" title="All 2 branches missed.">            while ((dataLine = reader.readLine()) != null) {</span>
-<span class="nc" id="L31">                List&lt;String&gt; values = parseCsvLine(dataLine);</span>
-<span class="nc" id="L32">                table.addRow(values);</span>
-<span class="nc" id="L33">            }</span>
+<span class="fc bfc" id="L30" title="All 2 branches covered.">            while ((dataLine = reader.readLine()) != null) {</span>
+<span class="fc" id="L31">                List&lt;String&gt; values = parseCsvLine(dataLine);</span>
+<span class="fc" id="L32">                table.addRow(values);</span>
+<span class="fc" id="L33">            }</span>
             
-<span class="nc" id="L35">            return table;</span>
+<span class="fc" id="L35">            return table;</span>
         }
     }
     
     private List&lt;String&gt; parseCsvLine(String line) {
-<span class="nc" id="L40">        List&lt;String&gt; values = new ArrayList&lt;&gt;();</span>
-<span class="nc" id="L41">        String[] parts = line.split(&quot;,&quot;);</span>
+<span class="fc" id="L40">        List&lt;String&gt; values = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L41">        String[] parts = line.split(&quot;,&quot;);</span>
         
-<span class="nc bnc" id="L43" title="All 2 branches missed.">        for (String part : parts) {</span>
+<span class="fc bfc" id="L43" title="All 2 branches covered.">        for (String part : parts) {</span>
             // Nettoyer les espaces et guillemets
-<span class="nc" id="L45">            String cleaned = part.trim();</span>
-<span class="nc bnc" id="L46" title="All 4 branches missed.">            if (cleaned.startsWith(&quot;'&quot;) &amp;&amp; cleaned.endsWith(&quot;'&quot;)) {</span>
-<span class="nc" id="L47">                cleaned = cleaned.substring(1, cleaned.length() - 1);</span>
+<span class="fc" id="L45">            String cleaned = part.trim();</span>
+<span class="pc bpc" id="L46" title="1 of 4 branches missed.">            if (cleaned.startsWith(&quot;'&quot;) &amp;&amp; cleaned.endsWith(&quot;'&quot;)) {</span>
+<span class="fc" id="L47">                cleaned = cleaned.substring(1, cleaned.length() - 1);</span>
             }
-<span class="nc" id="L49">            values.add(cleaned);</span>
+<span class="fc" id="L49">            values.add(cleaned);</span>
         }
         
-<span class="nc" id="L52">        return values;</span>
+<span class="fc" id="L52">        return values;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,4 +1,10 @@
+fr\uvsq\mma\BasicTest.class
+fr\uvsq\mma\io\CsvReaderTest.class
+fr\uvsq\mma\model\RowTest.class
 fr\uvsq\mma\model\TableTest.class
 fr\uvsq\mma\operators\SelectTest.class
-fr\uvsq\mma\BasicTest.class
-fr\uvsq\mma\model\RowTest.class
+fr\uvsq\mma\io\CsvWriterTest.class
+fr\uvsq\mma\operators\JoinTest.class
+fr\uvsq\mma\parser\AlgToJsonTtranslatorTest.class
+fr\uvsq\mma\parser\JsonQueryParserTest.class
+fr\uvsq\mma\operators\ProjectTest.class

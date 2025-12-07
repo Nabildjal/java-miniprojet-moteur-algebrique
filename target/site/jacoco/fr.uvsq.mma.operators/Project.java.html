@@ -13,38 +13,38 @@ public class Project implements Operator {
     private final Operator input;
     private final List&lt;String&gt; columns;
     
-<span class="nc" id="L16">    public Project(Operator input, List&lt;String&gt; columns) {</span>
-<span class="nc" id="L17">        this.input = input;</span>
-<span class="nc" id="L18">        this.columns = new ArrayList&lt;&gt;(columns);</span>
-<span class="nc" id="L19">    }</span>
+<span class="fc" id="L16">    public Project(Operator input, List&lt;String&gt; columns) {</span>
+<span class="fc" id="L17">        this.input = input;</span>
+<span class="fc" id="L18">        this.columns = new ArrayList&lt;&gt;(columns);</span>
+<span class="fc" id="L19">    }</span>
     
     @Override
     public Table execute() {
-<span class="nc" id="L23">        Table inputTable = input.execute();</span>
+<span class="fc" id="L23">        Table inputTable = input.execute();</span>
         
         // Vérifier que toutes les colonnes demandées existent
-<span class="nc bnc" id="L26" title="All 2 branches missed.">        for (String column : columns) {</span>
-<span class="nc bnc" id="L27" title="All 2 branches missed.">            if (!inputTable.hasColumn(column)) {</span>
-<span class="nc" id="L28">                throw new IllegalArgumentException(&quot;Column '&quot; + column + &quot;' not found in table&quot;);</span>
+<span class="fc bfc" id="L26" title="All 2 branches covered.">        for (String column : columns) {</span>
+<span class="fc bfc" id="L27" title="All 2 branches covered.">            if (!inputTable.hasColumn(column)) {</span>
+<span class="fc" id="L28">                throw new IllegalArgumentException(&quot;Column '&quot; + column + &quot;' not found in table&quot;);</span>
             }
-<span class="nc" id="L30">        }</span>
+<span class="fc" id="L30">        }</span>
         
         // Créer la table résultat avec les colonnes sélectionnées
-<span class="nc" id="L33">        Table result = new Table(&quot;project_result&quot;, columns);</span>
+<span class="fc" id="L33">        Table result = new Table(&quot;project_result&quot;, columns);</span>
         
         // Pour chaque ligne, extraire seulement les colonnes demandées
-<span class="nc bnc" id="L36" title="All 2 branches missed.">        for (Row inputRow : inputTable.getRows()) {</span>
-<span class="nc" id="L37">            List&lt;String&gt; projectedValues = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L36" title="All 2 branches covered.">        for (Row inputRow : inputTable.getRows()) {</span>
+<span class="fc" id="L37">            List&lt;String&gt; projectedValues = new ArrayList&lt;&gt;();</span>
             
-<span class="nc bnc" id="L39" title="All 2 branches missed.">            for (String column : columns) {</span>
-<span class="nc" id="L40">                int columnIndex = inputTable.getColumnIndex(column);</span>
-<span class="nc" id="L41">                projectedValues.add(inputRow.getValue(columnIndex));</span>
-<span class="nc" id="L42">            }</span>
+<span class="fc bfc" id="L39" title="All 2 branches covered.">            for (String column : columns) {</span>
+<span class="fc" id="L40">                int columnIndex = inputTable.getColumnIndex(column);</span>
+<span class="fc" id="L41">                projectedValues.add(inputRow.getValue(columnIndex));</span>
+<span class="fc" id="L42">            }</span>
             
-<span class="nc" id="L44">            result.addRow(projectedValues);</span>
-<span class="nc" id="L45">        }</span>
+<span class="fc" id="L44">            result.addRow(projectedValues);</span>
+<span class="fc" id="L45">        }</span>
         
-<span class="nc" id="L47">        return result;</span>
+<span class="fc" id="L47">        return result;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

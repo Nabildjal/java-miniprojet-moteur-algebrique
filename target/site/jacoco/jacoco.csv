@@ -4,11 +4,11 @@ td4-miniprojet,fr.uvsq.mma.parser,PlanNode,70,0,0,0,21,0,11,0,11,0
 td4-miniprojet,fr.uvsq.mma.parser,PlanNode.Builder,53,0,0,0,20,0,11,0,11,0
 td4-miniprojet,fr.uvsq.mma.parser,JsonQueryParser,342,0,21,0,61,0,21,0,9,0
 td4-miniprojet,fr.uvsq.mma.parser,AlgToJsonTranslator,481,0,38,0,101,0,32,0,12,0
-td4-miniprojet,fr.uvsq.mma.io,CsvReader,93,0,10,0,20,0,8,0,3,0
-td4-miniprojet,fr.uvsq.mma.io,CsvWriter,52,0,6,0,13,0,5,0,2,0
-td4-miniprojet,fr.uvsq.mma.operators,Project,88,0,8,0,19,0,6,0,2,0
+td4-miniprojet,fr.uvsq.mma.io,CsvReader,0,93,1,9,0,20,1,7,0,3
+td4-miniprojet,fr.uvsq.mma.io,CsvWriter,0,52,1,5,0,13,1,4,0,2
+td4-miniprojet,fr.uvsq.mma.operators,Project,0,88,0,8,0,19,0,6,0,2
 td4-miniprojet,fr.uvsq.mma.operators,Scan,3,9,0,0,1,4,1,2,1,2
-td4-miniprojet,fr.uvsq.mma.operators,Join,226,0,26,0,50,0,17,0,4,0
+td4-miniprojet,fr.uvsq.mma.operators,Join,7,219,1,25,1,49,1,16,0,4
 td4-miniprojet,fr.uvsq.mma.operators,Select,12,121,1,13,3,26,1,12,0,5
 td4-miniprojet,fr.uvsq.mma,Main,154,0,8,0,49,0,8,0,4,0
 td4-miniprojet,fr.uvsq.mma.model,Table,22,129,0,10,2,27,1,15,1,10
