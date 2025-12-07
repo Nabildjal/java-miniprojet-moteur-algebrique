@@ -3,3 +3,18 @@
 /workspace.xml
 # Editor-based HTTP Client requests
 /httpRequests/
+
+# Maven
+target/
+.mvn/wrapper/maven-wrapper.jar
+
+# Java
+*.class
+*.jar
+
+# Rapports
+target/site/
+jacoco.exec
+
+# Fichiers temporaires
+*.log

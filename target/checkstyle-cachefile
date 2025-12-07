@@ -1,4 +1,16 @@
-#Sat Dec 06 15:42:26 CET 2025
-configuration*?=B57A272F0A0039455E6FC113D64BB32A833D3B6C
-module-resource*?\:checkstyle-suppressions.xml=71609A6E02EC22C78524D9277A263D9E7C30A7CF
-module-resource*?\:checkstyle-xpath-suppressions.xml=50868435E98A560BC9DF40461CB94356861B937B
+#Sun Dec 07 22:39:27 CET 2025
+configuration*?=129F0A1630E415E0650ED7005A0172F8F5192F32
+C\:\\Users\\nabi2\\td4-miniprojet-uvsq22505958\\src\\main\\java\\fr\\uvsq\\mma\\io\\CsvReader.java=1762254378000
+C\:\\Users\\nabi2\\td4-miniprojet-uvsq22505958\\src\\main\\java\\fr\\uvsq\\mma\\model\\Row.java=1765030019831
+C\:\\Users\\nabi2\\td4-miniprojet-uvsq22505958\\src\\main\\java\\fr\\uvsq\\mma\\operators\\Scan.java=1762253916000
+C\:\\Users\\nabi2\\td4-miniprojet-uvsq22505958\\src\\main\\java\\fr\\uvsq\\mma\\parser\\PlanNode.java=1762256624000
+C\:\\Users\\nabi2\\td4-miniprojet-uvsq22505958\\src\\main\\java\\fr\\uvsq\\mma\\operators\\Project.java=1762253912000
+C\:\\Users\\nabi2\\td4-miniprojet-uvsq22505958\\src\\main\\java\\fr\\uvsq\\mma\\model\\Table.java=1765031590414
+C\:\\Users\\nabi2\\td4-miniprojet-uvsq22505958\\src\\main\\java\\fr\\uvsq\\mma\\io\\CsvWriter.java=1762254480000
+C\:\\Users\\nabi2\\td4-miniprojet-uvsq22505958\\src\\main\\java\\fr\\uvsq\\mma\\parser\\AlgToJsonTranslator.java=1765030301364
+C\:\\Users\\nabi2\\td4-miniprojet-uvsq22505958\\src\\main\\java\\fr\\uvsq\\mma\\parser\\JsonQueryParser.java=1762256794000
+C\:\\Users\\nabi2\\td4-miniprojet-uvsq22505958\\src\\main\\java\\fr\\uvsq\\mma\\operators\\Operator.java=1762253914000
+C\:\\Users\\nabi2\\td4-miniprojet-uvsq22505958\\src\\main\\java\\fr\\uvsq\\mma\\operators\\Select.java=1765031625390
+C\:\\Users\\nabi2\\td4-miniprojet-uvsq22505958\\src\\main\\java\\fr\\uvsq\\mma\\Main.java=1762530324000
+C\:\\Users\\nabi2\\td4-miniprojet-uvsq22505958\\src\\main\\java\\fr\\uvsq\\mma\\operators\\Join.java=1765032003803
+C\:\\Users\\nabi2\\td4-miniprojet-uvsq22505958\\src\\main\\java\\fr\\uvsq\\mma\\parser\\QueryPlan.java=1762256600000
